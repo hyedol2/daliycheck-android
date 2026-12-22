@@ -95,9 +95,11 @@ class DailyCheckLogicTest {
         assertEquals(2, DailyCheckLogic.itemStreak(first, records, today))
         assertEquals(2, DailyCheckLogic.overallStreak(listOf(first, second), records, today))
 
-        val withTodayGap = records + CompletionRecord(first.id, "2026-06-12")
-        assertEquals(1, DailyCheckLogic.itemStreak(first, withTodayGap, today))
-        assertEquals(2, DailyCheckLogic.overallStreak(listOf(first, second), withTodayGap, today))
+        // first has also completed today, so its own streak is 06-10, 06-11, 06-12 = 3.
+        // second has not completed today, so the overall streak stays at 2 (06-10, 06-11).
+        val firstDoneToday = records + CompletionRecord(first.id, "2026-06-12")
+        assertEquals(3, DailyCheckLogic.itemStreak(first, firstDoneToday, today))
+        assertEquals(2, DailyCheckLogic.overallStreak(listOf(first, second), firstDoneToday, today))
 
         val broken = listOf(
             CompletionRecord(first.id, "2026-06-10"),
